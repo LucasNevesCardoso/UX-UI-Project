@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "empresa": "Lumen",
+    "cargo": "Full-stack Engineer",
+    "salario": "R$ 20k-30k",
+    "modelo": "Remoto",
+    "tipo": "Efetivo",
+    "area": "Engenharia",
+    "publicada": "4h",
+    "descricao": "Evolução da plataforma principal, do banco de dados à interface."
+  },
+  {
+    "id": 2,
+    "empresa": "SATC Labs",
+    "cargo": "Front-end Engineer",
+    "salario": "R$ 15k-22k",
+    "modelo": "Híbrido",
+    "tipo": "Efetivo",
+    "area": "Engenharia",
+    "publicada": "2h",
+    "descricao": "Construção de interfaces em React com foco em acessibilidade e desempenho."
+  },
+  {
+    "id": 3,
+    "empresa": "SATC Labs",
+    "cargo": "Product Designer",
+    "salario": "R$ 8k-12k",
+    "modelo": "Remoto",
+    "tipo": "Efetivo",
+    "area": "Design",
+    "publicada": "2d",
+    "descricao": "Pesquisa e interface do produto principal."
+  },
+  {
+    "id": 4,
+    "empresa": "Betha",
+    "cargo": "Estagiário de Design",
+    "salario": "R$ 2k-3k",
+    "modelo": "Presencial",
+    "tipo": "Estágio",
+    "area": "Design",
+    "publicada": "1d",
+    "descricao": "Apoio ao time de design na criação de telas e protótipos."
+  },
+  {
+    "id": 5,
+    "empresa": "Vercel",
+    "cargo": "Estagiário de Engenharia",
+    "salario": "R$ 2k-3k",
+    "modelo": "Remoto",
+    "tipo": "Estágio",
+    "area": "Engenharia",
+    "publicada": "6h",
+    "descricao": "Primeiro contato com código em produção, com mentoria diária."
+  },
+  {
+    "id": 6,
+    "empresa": "Nubank",
+    "cargo": "Product Manager",
+    "salario": "R$ 18k-26k",
+    "modelo": "Híbrido",
+    "tipo": "Efetivo",
+    "area": "Gestão",
+    "publicada": "3d",
+    "descricao": "Definição de roadmap e métricas de um produto de pagamentos."
+  },
+  {
+    "id": 7,
+    "empresa": "Startup XP",
+    "cargo": "Gerente de Projetos",
+    "salario": "R$ 10k-14k",
+    "modelo": "Presencial",
+    "tipo": "Temporário",
+    "area": "Gestão",
+    "publicada": "5d",
+    "descricao": "Coordenação de um projeto de seis meses com times de engenharia e design."
+  },
+  {
+    "id": 8,
+    "empresa": "Pixel Co.",
+    "cargo": "UX Designer",
+    "salario": "R$ 6k-9k",
+    "modelo": "Remoto",
+    "tipo": "Temporário",
+    "area": "Design",
+    "publicada": "1d",
+    "descricao": "Redesenho do fluxo de onboarding de um aplicativo mobile."
+  }
+]
