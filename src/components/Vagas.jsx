@@ -1,57 +1,111 @@
-import VagaCard from './VagaCard' //reaproveita o componente de VagaCard.jsx
+import { useState, useEffect } from 'react'
+import VagaCard from './VagaCard'
 
-function Vagas({ vagas, carregando, erro }) { //recebe as props de vagas, carregando e erro do componente HomePage.jsx
+// Opções dos filtros: o "valor" é o que está no vagas.json, o "rotulo" é o que aparece na tela
+const TIPOS = ['Efetivo', 'Estágio', 'Temporário']
+const AREAS = ['Engenharia', 'Design', 'Gestão']
+
+function Vagas({ vagas, carregando, erro }) {
+    // Três estados: quais tipos estão marcados, quais áreas e o texto da busca
+    const [tipos, setTipos] = useState([])
+    const [areas, setAreas] = useState([])
+    const [busca, setBusca] = useState('')
+
+    // Marca/desmarca uma opção SEM alterar o array original (o PDF proíbe push/splice):
+    // se já está marcada, filter cria um array novo sem ela; senão, [...lista, item] cria um novo com ela
+    function alternar(lista, setLista, valor) {
+        if (lista.includes(valor)) {
+            setLista(lista.filter((item) => item !== valor))
+        } else {
+            setLista([...lista, valor])
+        }
+    }
+
+    function limpar() {
+        setTipos([])
+        setAreas([])
+        setBusca('')
+    }
+
+    // Lista que realmente aparece. Regras:
+    // - dentro de um grupo vale "OU" (Estágio + Efetivo mostra os dois tipos)
+    // - entre grupos e busca vale "E" (Estágio + Design mostra só quem é os dois)
+    // - grupo sem nada marcado = não filtra
+    const vagasFiltradas = vagas.filter((vaga) => {
+        const passaTipo = tipos.length === 0 || tipos.includes(vaga.tipo)
+        const passaArea = areas.length === 0 || areas.includes(vaga.area)
+        const passaBusca = vaga.cargo.toLowerCase().includes(busca.toLowerCase())
+        return passaTipo && passaArea && passaBusca
+    })
+
+    const pronto = !carregando && !erro
+
+    // Título da aba do navegador: "N vagas | OpenBoard".
+    // Roda de novo toda vez que mudar a quantidade (dependências no array final).
+    useEffect(() => {
+        document.title = pronto ? `${vagasFiltradas.length} vagas | OpenBoard` : 'OpenBoard'
+    }, [pronto, vagasFiltradas.length])
+
     return (
         <>
         <section className="vagas">
 
             <div className="vagas__header">
                 <h2>Últimas Vagas</h2>
-                <span>{vagas.length} vagas - Atualizado agora</span>
+                <span>{pronto ? vagasFiltradas.length : 0} vagas - Atualizado agora</span>
             </div>
 
-            {/* cond && <p>..</p> = só desenha o <p> se a condição for verdadeira */}
+            {/* Input controlado: o valor vem do estado e cada letra digitada atualiza o estado */}
+            
+            <div className="vagas__busca-container">
+                <input
+                type="text"
+                placeholder="Digite um cargo para a busca"
+                value={busca}
+                onChange={(e) => setBusca(e.target.value)}
+                />
+            </div>
+            
+
             {carregando && <p>Carregando vagas...</p>}
             {erro && <p>{erro}</p>}
-            {/* Só mostra a lista se já terminou de carregar e não houve erro.
-                .map percorre o array e cria um VagaCard para cada vaga.
-                key = identidade de cada item (obrigatória em listas).
-                {...vaga} = espalha os campos da vaga como props (empresa=..., cargo=...) */}
-            {!carregando && !erro && vagas.map((vaga) => (
+            {pronto && vagasFiltradas.length === 0 && <p>Nenhuma vaga encontrada</p>}
+            {pronto && vagasFiltradas.map((vaga) => (
                 <VagaCard key={vaga.id} {...vaga} />
             ))}
         </section>
-        {/* Filtros ainda estáticos; ganham estado e lógica na issue de filtros (#6) */}
         <aside className="filtros">
             <div className="filtros__header">
                 <h3>Filtros</h3>
-                <a href="">limpar</a>
+                {/* button em vez de <a href>: "limpar" não leva a lugar nenhum, só executa uma ação */}
+                <button type="button" className="link-btn" onClick={limpar}>limpar</button>
             </div>
 
             <div className="filtros__itens">
                 <p>Tipo de vaga</p>
-                <label htmlFor="check_efetivo">
-                    <input type="checkbox" name="check_efetivo" id="check_efetivo"/> Efetivo
-                </label>
-                <label htmlFor="check_estagio">
-                    <input type="checkbox" name="check_estagio" id="check_estagio"/> Estágio
-                </label>
-                <label htmlFor="check_temp">
-                    <input type="checkbox" name="check_temp" id="check_temp"/> Temporário
-                </label>
+                {TIPOS.map((tipo) => (
+                    <label key={tipo}>
+                        {/* checked + onChange = checkbox controlado pelo estado */}
+                        <input
+                            type="checkbox"
+                            checked={tipos.includes(tipo)}
+                            onChange={() => alternar(tipos, setTipos, tipo)}
+                        /> {tipo}
+                    </label>
+                ))}
             </div>
 
             <div className="filtros__itens">
                 <p>Área</p>
-                <label htmlFor="check_eng">
-                    <input type="checkbox" name="check_eng" id="check_eng"/> Engenharia
-                </label>
-                <label htmlFor="check_design">
-                    <input type="checkbox" name="check_design" id="check_design"/> Design
-                </label>
-                <label htmlFor="check_gestao">
-                    <input type="checkbox" name="check_gestao" id="check_gestao"/> Gestão
-                </label>
+                {AREAS.map((area) => (
+                    <label key={area}>
+                        <input
+                            type="checkbox"
+                            checked={areas.includes(area)}
+                            onChange={() => alternar(areas, setAreas, area)}
+                        /> {area}
+                    </label>
+                ))}
             </div>
         </aside>
         </>

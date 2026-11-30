@@ -15,10 +15,10 @@ function VagaCard({ id, empresa, cargo, salario, modelo, publicada }) {
         <span className="vagas__badge vagas__badge--highlight">{modelo}</span>
       </div>
       <div className="vagas__actions">
-        <span>{publicada}</span>
+        <span>Publicada há {publicada} atrás</span>
         {/* Link troca de página sem recarregar. Vai para /vagas/1, /vagas/2...
             conforme o id da vaga (a página de detalhe é a issue #7) */}
-        <Link to={`/vagas/${id}`}>Ver vaga</Link>
+        <Link className="vagas__link" to={`/vagas/${id}`}>Ver vaga</Link>
       </div>
     </div>
   )
