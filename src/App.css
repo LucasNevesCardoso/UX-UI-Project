@@ -93,49 +93,93 @@ header{
 }
 
 .vagas__title{
-    padding-bottom: 16px;
+    padding-bottom: 4px;
     font-size: 32px;
     font-weight: 600;
     color: #333;
 }
 
-.vagas__badge{
-    padding: 4px 8px;
-    background-color: #e5e5e3;
-    border-radius: 4px;
+.vagas__data{
+    display: block;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: #999999;
 }
 
-.vagas__badge--highlight{
-    border: 1px solid #999999;
+.vagas__info{
+    font-size: 14px;
+    color: #555555;
 }
 
 .vagas__actions{
     display: flex;
-    align-items: center;
-    flex-direction: column;
-    width: 300px;
+    justify-content: flex-end;
+    width: 150px;
 }
 
-.vagas__link{
-    width: 80%;
-    display: inline-block;
-    margin-top: 8px;
-    border-bottom: 1px solid #111111;
-    padding: 8px 14px;
-    border-radius: 8px;
-    color: #111111;
-    font-size: 14px;
-    font-weight: bold;
-    text-align: center;
-    text-decoration: none;
-}
-
-.vagas__link:hover{
+.btn-slide{
+    position: relative;
+    padding: 0;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    display: block;
+    width: 140px;
+    height: 40px;
+    line-height: 40px;
+    overflow: hidden;
+    border-radius: 6px;
     background-color: #111111;
     color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s cubic-bezier(0.31, -0.105, 0.43, 1.4);
 }
 
+.btn-slide__texto,
+.btn-slide__icone{
+    position: absolute;
+    top: 0;
+    height: 100%;
+    text-align: center;
+    transition: all 0.25s cubic-bezier(0.31, -0.105, 0.43, 1.4);
+}
 
+.btn-slide__texto{
+    left: 0;
+    width: 72%;
+}
+
+.btn-slide__texto::after{
+    content: "";
+    position: absolute;
+    top: 25%;
+    right: -1px;
+    width: 1px;
+    height: 50%;
+    background-color: #555555;
+}
+
+.btn-slide__icone{
+    right: 0;
+    width: 28%;
+    font-size: 18px;
+}
+
+.btn-slide:hover .btn-slide__texto{
+    left: -72%;
+    opacity: 0;
+}
+
+.btn-slide:hover .btn-slide__icone{
+    width: 100%;
+    font-size: 22px;
+}
+
+.btn-slide:hover{
+    opacity: 0.9;
+}
 
 .filtros{
     width: 220px;
@@ -144,6 +188,26 @@ header{
 .filtros__header{
     display: flex;
     justify-content: space-between;
+}
+
+.filtros__footer{
+    display: flex;
+    justify-content: flex-start;
+}
+
+.filtros__limpar{
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 15px;
+    color: #777777;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.filtros__limpar:hover{
+    color: #111111;
 }
 
 .filtros__itens{
@@ -201,12 +265,13 @@ footer{
     border-radius: 8px;
 }
 
-.link-btn {
-    padding: 0;
-    font: inherit;
-    color: inherit;
-    text-decoration: underline;
-    cursor: pointer;
+.pagina{
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 @media (max-width: 768px){
@@ -267,12 +332,9 @@ footer{
         width: 100%;
         padding: 10px;
         flex-direction: row;
+        align-items: center;
         justify-content: space-between;
         border-top: 1px solid #e5e5e3;
-    }
-
-    .vagas__link{
-        width: auto;
     }
 
     .depoimentos{
@@ -288,5 +350,8 @@ footer{
         flex-direction: column;
         gap: 12px;
         padding: 16px;
+    }
+    .pagina{
+        padding: 24px 16px;
     }
 }

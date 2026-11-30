@@ -11,14 +11,20 @@ function VagaCard({ id, empresa, cargo, salario, modelo, publicada }) {
         {/* {chaves} mostram o valor da variável dentro do HTML */}
         <small>{empresa}</small>
         <p className="vagas__title">{cargo}</p>
-        <span className="vagas__badge">{salario}</span>
-        <span className="vagas__badge vagas__badge--highlight">{modelo}</span>
+        {/* Vagas cadastradas pelo usuário têm publicada = "agora" */}
+        <span className="vagas__data">
+          {publicada === 'agora' ? 'Publicada agora' : `Publicada há ${publicada}`}
+        </span>
+        {/* "R$ 20k-30k" vira "R$20K-30K": tira os espaços e põe em maiúsculas */}
+        <p className="vagas__info">{salario.replace(/\s/g, '').toUpperCase()} · {modelo}</p>
       </div>
       <div className="vagas__actions">
-        <span>Publicada há {publicada} atrás</span>
         {/* Link troca de página sem recarregar. Vai para /vagas/1, /vagas/2...
             conforme o id da vaga (a página de detalhe é a issue #7) */}
-        <Link className="vagas__link" to={`/vagas/${id}`}>Ver vaga</Link>
+        <Link className="btn-slide" to={`/vagas/${id}`}>
+          <span className="btn-slide__texto">Ver vaga</span>
+          <span className="btn-slide__icone">→</span>
+        </Link>
       </div>
     </div>
   )

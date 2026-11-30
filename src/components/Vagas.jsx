@@ -77,8 +77,6 @@ function Vagas({ vagas, carregando, erro }) {
         <aside className="filtros">
             <div className="filtros__header">
                 <h3>Filtros</h3>
-                {/* button em vez de <a href>: "limpar" não leva a lugar nenhum, só executa uma ação */}
-                <button type="button" className="link-btn" onClick={limpar}>limpar</button>
             </div>
 
             <div className="filtros__itens">
@@ -106,6 +104,11 @@ function Vagas({ vagas, carregando, erro }) {
                         /> {area}
                     </label>
                 ))}
+            </div>
+
+            <div className="filtros__footer">
+                {/* button em vez de <a href>: "limpar" não leva a lugar nenhum, só executa uma ação */}
+                <button type="button" className="filtros__limpar" onClick={limpar}>Limpar</button>
             </div>
         </aside>
         </>
