@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 function Footer(){
     return (
         <>
@@ -7,10 +9,10 @@ function Footer(){
             </p>
 
             <nav>
-                <a href="">Entrar</a>
-                <a href="">Publicar vaga</a>
-                <a href="">Sobre</a>
-                <a href="">Privacidade</a>
+                <span className="link-inativo">Entrar</span>
+                <Link to="/publicar">Publicar vaga</Link>
+                <span className="link-inativo">Sobre</span>
+                <span className="link-inativo">Privacidade</span>
             </nav>
         </footer>
         </>

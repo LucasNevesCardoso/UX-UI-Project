@@ -3,6 +3,7 @@ import './App.css' // CSS do projeto inteiro (é importado só aqui)
 import Layout from './components/Layout'
 import HomePage from './pages/HomePage'
 import VagaPage from './pages/VagaPage'
+import CadastroPage from './pages/CadastroPage'
 import NaoEncontradaPage from './pages/NaoEncontradaPage'
 
 // O App só decide QUAL página aparece em QUAL endereço (URL)
@@ -16,7 +17,8 @@ function App() {
         <Route path="/" element={<HomePage />} />
         {/* :id é um pedaço variável da URL (lido com useParams na VagaPage) */}
         <Route path="/vagas/:id" element={<VagaPage />} />
-        {/* A rota /publicar entra no passo do cadastro de vaga */}
+        {/* Formulário de cadastro de vaga (aberto pelo Publicar vaga do Header e do Footer) */}
+        <Route path="/publicar" element={<CadastroPage />} />
         {/* path="*" pega qualquer endereço que nenhuma rota acima casou: a 404 */}
         <Route path="*" element={<NaoEncontradaPage />} />
       </Route>
