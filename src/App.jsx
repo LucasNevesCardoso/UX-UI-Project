@@ -1,31 +1,20 @@
-import { useState } from 'react'
-import './App.css'
+import { Routes, Route } from 'react-router'
+import './App.css' // CSS do projeto inteiro (é importado só aqui)
+import Layout from './components/Layout'
+import HomePage from './pages/HomePage'
 
-import Header from './components/Header'
-import Footer from './components/Footer'
-import Hero from './components/Hero'
-import News from './components/News'
-import Depoimentos from './components/Depoimentos'
-import Vagas from './components/Vagas'
-
+// O App só decide QUAL página aparece em QUAL endereço (URL)
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      
-    <Header></Header>
-    <Hero></Hero>
-
-    <main className="conteudo">
-      <Vagas></Vagas>
-    </main>
-
-    <News></News>
-    <Depoimentos></Depoimentos>
-    <Footer></Footer>
-    
-    </>
+    <Routes>
+      {/* Rota "pai" sem path: todas as rotas dentro dela aparecem no lugar
+          do <Outlet /> do Layout, com Header e Footer em volta */}
+      <Route element={<Layout />}>
+        {/* path="/" = endereço da home (http://localhost:5173/) */}
+        <Route path="/" element={<HomePage />} />
+        {/* As outras rotas (/vagas/:id, /publicar, *) entram na issue #7 */}
+      </Route>
+    </Routes>
   )
 }
 

@@ -1,57 +1,27 @@
-function Vagas(){
+import VagaCard from './VagaCard' //reaproveita o componente de VagaCard.jsx
+
+function Vagas({ vagas, carregando, erro }) { //recebe as props de vagas, carregando e erro do componente HomePage.jsx
     return (
         <>
         <section className="vagas">
 
             <div className="vagas__header">
                 <h2>Últimas Vagas</h2>
-                <span>7 vagas - Atualizado agora</span>
+                <span>{vagas.length} vagas - Atualizado agora</span>
             </div>
 
-            <div className="vagas__card">
-                <div className="vagas__avatar">V</div>
-                <div className="vagas__body">
-                    <small>Vercel</small>
-                    <p className="vagas__title">Full-stack Engineer</p>
-                    <span className="vagas__badge">R$ 20k-30k</span>
-                    <span className="vagas__badge vagas__badge--highlight">Remoto</span>
-                </div>
-                <div className="vagas__actions">
-                    <span>4h</span>
-                    <a href="">Candidatar-se</a>
-                </div>
-            </div>
-            
-            <div className="vagas__card">
-                <div className="vagas__avatar">V</div>
-                <div className="vagas__body">
-                    <small>Vercel</small>
-                    <p className="vagas__title">Full-stack Engineer</p>
-                    <span className="vagas__badge">R$ 20k-30k</span>
-                    <span className="vagas__badge vagas__badge--highlight">Remoto</span>
-                </div>
-                <div className="vagas__actions">
-                    <span>4h</span>
-                    <a href="">Candidatar-se</a>
-                </div>
-            </div>
-            
-            <div className="vagas__card">
-                <div className="vagas__avatar">V</div>
-                <div className="vagas__body">
-                    <small>Vercel</small>
-                    <p className="vagas__title">Full-stack Engineer</p>
-                    <span className="vagas__badge">R$ 20k-30k</span>
-                    <span className="vagas__badge vagas__badge--highlight">Remoto</span>
-                </div>
-                <div className="vagas__actions">
-                    <span>4h</span>
-                    <a href="">Candidatar-se</a>
-                </div>
-            </div>
-
-
+            {/* cond && <p>..</p> = só desenha o <p> se a condição for verdadeira */}
+            {carregando && <p>Carregando vagas...</p>}
+            {erro && <p>{erro}</p>}
+            {/* Só mostra a lista se já terminou de carregar e não houve erro.
+                .map percorre o array e cria um VagaCard para cada vaga.
+                key = identidade de cada item (obrigatória em listas).
+                {...vaga} = espalha os campos da vaga como props (empresa=..., cargo=...) */}
+            {!carregando && !erro && vagas.map((vaga) => (
+                <VagaCard key={vaga.id} {...vaga} />
+            ))}
         </section>
+        {/* Filtros ainda estáticos; ganham estado e lógica na issue de filtros (#6) */}
         <aside className="filtros">
             <div className="filtros__header">
                 <h3>Filtros</h3>

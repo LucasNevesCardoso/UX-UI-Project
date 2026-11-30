@@ -1,42 +1,112 @@
 [
-   {
-      "id":1,
-      "empresa":"Lumen",
-      "cargo":"Full-stack Engineer",
-      "salario":"R$ 20k-30k",
-      "modelo":"Remoto",
-      "tipo":"Efetivo",
-      "area":"Engenharia",
-      "publicada":"4h"
+  {
+    "id": 1,
+    "empresa": "Lumen",
+    "cargo": "Full-stack Engineer",
+    "salario": "R$ 20k-30k",
+    "modelo": "Remoto",
+    "tipo": "Efetivo",
+    "area": "Engenharia",
+    "publicada": "4h",
+    "descricao": "Atuação em produtos web de ponta a ponta, com React e Node.js."
+  },
+  {
+    "id": 2,
+    "empresa": "Satc",
+    "cargo": "Front-end Engineer",
+    "salario": "R$ 15k-22k",
+    "modelo": "Híbrido",
+    "tipo": "Efetivo",
+    "area": "Engenharia",
+    "publicada": "2h",
+    "descricao": "Desenvolvimento de interfaces em React com foco em acessibilidade."
+  },
+  {
+    "id": 3,
+    "empresa": "Nubar",
+    "cargo": "Product Designer",
+    "salario": "R$ 12k-18k",
+    "modelo": "Remoto",
+    "tipo": "Efetivo",
+    "area": "Design",
+    "publicada": "1d",
+    "descricao": "Desenho de fluxos e protótipos no Figma junto ao time de produto."
+  },
+  {
+    "id": 4,
+    "empresa": "Orbita",
+    "cargo": "Estágio em UX Design",
+    "salario": "R$ 2k-3k",
+    "modelo": "Presencial",
+    "tipo": "Estágio",
+    "area": "Design",
+    "publicada": "3h",
+    "descricao": "Apoio em pesquisas com usuários e criação de telas."
+  },
+  {
+    "id": 5,
+    "empresa": "Vertex",
+    "cargo": "Estágio em Desenvolvimento",
+    "salario": "R$ 2k-3k",
+    "modelo": "Híbrido",
+    "tipo": "Estágio",
+    "area": "Engenharia",
+    "publicada": "5h",
+    "descricao": "Aprendizado prático com JavaScript e revisão de código."
+  },
+  {
+    "id": 6,
+    "empresa": "Pulsar",
+    "cargo": "Product Manager",
+    "salario": "R$ 18k-25k",
+    "modelo": "Remoto",
+    "tipo": "Efetivo",
+    "area": "Gestão",
+    "publicada": "2d",
+    "descricao": "Definição de roadmap e priorização de funcionalidades."
+  },
+  {
+    "id": 7,
+    "empresa": "Kairo",
+    "cargo": "Gerente de Projetos",
+    "salario": "R$ 10k-15k",
+    "modelo": "Presencial",
+    "tipo": "Temporário",
+    "area": "Gestão",
+    "publicada": "6h",
+    "descricao": "Coordenação de um projeto de seis meses entre times de tecnologia."
+  },
+  {
+    "id": 8,
+    "empresa": "Atlas",
+    "cargo": "Designer de Interface",
+    "salario": "R$ 8k-12k",
+    "modelo": "Remoto",
+    "tipo": "Temporário",
+    "area": "Design",
+    "publicada": "1d",
+    "descricao": "Criação de componentes visuais para um redesign de três meses."
+  }, 
+  {
+      "id": 9,
+      "empresa": "Nexus",
+      "cargo": "Engenheiro de Dados",
+      "salario": "R$ 22k-30k",
+      "modelo": "Híbrido",
+      "tipo": "Efetivo",
+      "area": "Engenharia",
+      "publicada": "3h",
+      "descricao": "Desenvolvimento e manutenção de pipelines de dados em larga escala."
    },
    {
-      "id":2,
-      "empresa":"Satc",
-      "cargo":"Front-end Engineer",
-      "salario":"R$ 20k-30k",
-      "modelo":"Remoto",
-      "tipo":"Efetivo",
-      "area":"Engenharia",
-      "publicada":"2h"
-   },
-   {
-      "id":3,
-      "empresa":"Google",
-      "cargo":"Analista de dados",
-      "salario":"R$ 20k-30k",
-      "modelo":"Remoto",
-      "tipo":"Efetivo",
-      "area":"Dados",
-      "publicada":"6h"
-   },
-   {
-      "id":4,
-      "empresa":"Microsoft",
-      "cargo":"Analista de sistemas",
-      "salario":"R$ 20k-30k",
-      "modelo":"Remoto",
-      "tipo":"Efetivo",
-      "area":"Dados",
-      "publicada":"6h"
-   }
+      "id": 10,
+      "empresa": "Lumina",
+      "cargo": "Analista de UX",
+      "salario": "R$ 9k-14k",
+      "modelo": "Remoto",
+      "tipo": "Efetivo",
+      "area": "Design",
+      "publicada": "5h",
+      "descricao": "Realização de testes de usabilidade e análise de métricas de experiência do usuário."
+  }
 ]
