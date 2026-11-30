@@ -11,6 +11,7 @@ O objetivo do projeto é demonstrar a compreensão dos fundamentos da biblioteca
 ```
 npm install
 npm run dev
+localStorage vazio (F12 → Console → 'localStorage.clear()')
 ```
 
 Abrir http://localhost:5173
