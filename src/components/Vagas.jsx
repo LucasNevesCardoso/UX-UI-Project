@@ -10,6 +10,8 @@ function Vagas({ vagas, carregando, erro }) {
     const [tipos, setTipos] = useState([])
     const [areas, setAreas] = useState([])
     const [busca, setBusca] = useState('')
+    // Só importa no celular: o menu de filtros abre como uma gaveta pela esquerda
+    const [menuAberto, setMenuAberto] = useState(false)
 
     // Marca/desmarca uma opção SEM alterar o array original (o PDF proíbe push/splice):
     // se já está marcada, filter cria um array novo sem ela; senão, [...lista, item] cria um novo com ela
@@ -57,6 +59,11 @@ function Vagas({ vagas, carregando, erro }) {
 
             {/* Input controlado: o valor vem do estado e cada letra digitada atualiza o estado */}
             
+            {/* Botão que abre o menu de filtros (só aparece no celular) */}
+            <button type="button" className="btn btn-outline filtros__toggle" onClick={() => setMenuAberto(true)}>
+                Filtros
+            </button>
+
             <div className="vagas__busca-container">
                 <input
                 type="text"
@@ -74,9 +81,12 @@ function Vagas({ vagas, carregando, erro }) {
                 <VagaCard key={vaga.id} {...vaga} />
             ))}
         </section>
-        <aside className="filtros">
+        {/* Fundo escurecido atrás do menu aberto: clicar nele fecha o menu */}
+        {menuAberto && <div className="filtros__overlay" onClick={() => setMenuAberto(false)} />}
+        <aside className={menuAberto ? 'filtros filtros--aberto' : 'filtros'}>
             <div className="filtros__header">
                 <h3>Filtros</h3>
+                <button type="button" className="filtros__fechar" onClick={() => setMenuAberto(false)} aria-label="Fechar filtros">✕</button>
             </div>
 
             <div className="filtros__itens">
