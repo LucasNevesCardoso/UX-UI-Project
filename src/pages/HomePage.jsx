@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router'
 import Hero from '../components/Hero'
 import Vagas from '../components/Vagas'
 import News from '../components/News'
@@ -38,7 +39,13 @@ function HomePage() {
 
   return (
     <>
-      <Hero />
+      {/* Hero com children: o Link (visual de botão) entra no lugar de {children} */}
+      <Hero
+        titulo="As melhores vagas em startups de tecnologia"
+        subtitulo="Encontre oportunidades reais em empresas curadas. Sem cadastro, sem barreiras."
+      >
+        <Link className="btn" to="/publicar">Publicar vaga $299</Link>
+      </Hero>
       <main className="conteudo">
         {/* Aqui a HomePage MANDA os dados para o Vagas, por props:
             nomeDaProp={valor}. O Vagas recebe com function Vagas({ vagas, ... }) */}

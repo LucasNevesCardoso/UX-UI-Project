@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Hero from './Hero'
 
 function News() {
     // email: o que a pessoa digitou. erro: texto do erro. enviado: true depois de assinar
@@ -23,10 +24,11 @@ function News() {
     }
 
     return (
-        <section className="hero">
-            <h2>Vagas novas, toda quinta-feira</h2>
-            <p>Um resumo curto das melhores vagas em startups direto no seu inbox.</p>
-
+        // Mesmo componente Hero do topo da home, agora com o formulário como children
+        <Hero
+            titulo="Vagas novas, toda quinta-feira"
+            subtitulo="Um resumo curto das melhores vagas em startups direto no seu inbox."
+        >
             {/* Se já assinou, mostra só a mensagem; senão, o formulário */}
             {enviado ? (
                 <p>Pronto! Enviaremos as vagas para {email}.</p>
@@ -46,7 +48,7 @@ function News() {
                     {erro && <p>{erro}</p>}
                 </div>
             )}
-        </section>
+        </Hero>
     )
 }
 

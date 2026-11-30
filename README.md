@@ -2,11 +2,11 @@
 
 O objetivo do projeto é demonstrar a compreensão dos fundamentos da biblioteca React através da portabilidade (porting) do OpenBoard — o quadro de vagas construído nas aulas de Fundamentos em HTML, CSS e JavaScript — para uma SPA em React. Componentes, props, children, listas, state, hooks, formulários controlados, renderização condicional, consumo de API e roteamento são usados no projeto.
 
-## Aluno
+## Integrantes
 
-- Lucas Neves Cardoso -- Eng. Software
+- Lucas Neves Cardoso -- GitHub: LucasNevesCardoso
 
-## Como rodar o projeto na sua máquina
+## Como rodar
 
 ```
 npm install
@@ -15,7 +15,7 @@ npm run dev
 
 Abrir http://localhost:5173
 
-## Requisitos funcionais descritos na documentação do projeto final
+## Requisitos funcionais
 
 - [x] RF1 Home do OpenBoard
 - [x] RF2 Vagas vindas da API
